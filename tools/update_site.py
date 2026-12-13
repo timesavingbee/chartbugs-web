@@ -39,6 +39,24 @@ FOOTER = """<footer class="cb-site-footer" style="max-width:1200px;margin:32px a
 """
 
 
+# 사이트 전용 화면 조정 (스킬 템플릿은 그대로 두고 빌드 결과에만 적용)
+# - 한미 정책 금리합(KR_US_POLICY_SUM)을 화면에서 뺀다 (CSV에는 남는다)
+# - 처음 켜지는 지표는 미국 정책금리와 나스닥뿐이다
+DEFAULT_ON = ("US_POLICY", "NASDAQ")
+PATCHES = [
+    ("series=payload.series;",
+     "series=payload.series.filter(s=>s.id!=='KR_US_POLICY_SUM');"),
+    ('<span class="sum-key">한미 정책 금리합 · 보라</span>', ""),
+    (" 한미 정책 금리합은 해당 날짜의 한국 정책금리와 미국 정책금리를 더한 값입니다. 양국의 마지막 확인 정책금리를 적용하되 미국 정책금리 관측일에만 계산했습니다.", ""),
+    (" 한미 정책 금리합은 두 정책금리에서 계산되므로 두 성분과의 상관에는 구성상 관계가 포함됩니다.", ""),
+    ('["KR_US_POLICY_SUM", "KR_POLICY",', '["KR_POLICY",'),
+    ("compareMarked=new Set(['KR_US_POLICY_SUM','US_10Y','KOSPI','SP500']);",
+     "compareMarked=new Set(%s);" % json.dumps(list(DEFAULT_ON))),
+    ("legend(options,s,s.color,marked,s.default,redraw);",
+     "legend(options,s,s.color,marked,%s.includes(s.id),redraw);" % json.dumps(list(DEFAULT_ON))),
+]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True, type=Path, help="대시보드 output 폴더")
@@ -58,6 +76,11 @@ def main() -> None:
             raise SystemExit(f"{marker} 가 정확히 한 번 있어야 합니다")
     if "cb-site-footer" in s:
         raise SystemExit("이미 사이트 요소가 붙은 파일입니다. 대시보드 원본 output을 지정하세요")
+
+    for old, new in PATCHES:
+        if s.count(old) != 1:
+            raise SystemExit(f"화면 조정 위치를 찾지 못했습니다 (대시보드 템플릿이 바뀌었는지 확인): {old[:60]}")
+        s = s.replace(old, new, 1)
 
     s = re.sub(r"<title>[^<]*</title>", f"<title>{html.escape(TITLE)}</title>", s)
     head = HEAD.format(title=html.escape(TITLE), desc=html.escape(DESC), url=URL)
