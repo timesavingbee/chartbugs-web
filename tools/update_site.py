@@ -28,7 +28,19 @@ HEAD = """<meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{url}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{ld}</script>
+"""
+
+SITEMAP = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{url}</loc><lastmod>{asof}</lastmod><changefreq>weekly</changefreq></url>
+</urlset>
 """
 
 FOOTER = """<footer class="cb-site-footer" style="max-width:1200px;margin:32px auto 24px;padding:16px;border-top:1px solid rgba(127,127,127,.3);font-size:13px;line-height:1.6;color:#777">
@@ -83,12 +95,20 @@ def main() -> None:
         s = s.replace(old, new, 1)
 
     s = re.sub(r"<title>[^<]*</title>", f"<title>{html.escape(TITLE)}</title>", s)
-    head = HEAD.format(title=html.escape(TITLE), desc=html.escape(DESC), url=URL)
+    ld = json.dumps({
+        "@context": "https://schema.org", "@type": "Dataset",
+        "name": "한·미 금리와 주가지수", "description": DESC, "url": URL,
+        "dateModified": asof, "inLanguage": "ko", "isAccessibleForFree": True,
+        "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv",
+                          "contentUrl": URL + "macro_kr_us_2000.csv"}],
+    }, ensure_ascii=False).replace("</", "<\\/")
+    head = HEAD.format(title=html.escape(TITLE), desc=html.escape(DESC), url=URL, ld=ld)
     s = s.replace("</title>", "</title>\n" + head, 1)
     s = s.replace("</body>", FOOTER.format(asof=asof) + "</body>", 1)
 
     (SITE / "index.html").write_text(s, encoding="utf-8", newline="\n")
     shutil.copyfile(src_csv, SITE / "macro_kr_us_2000.csv")
+    (SITE / "sitemap.xml").write_text(SITEMAP.format(url=URL, asof=asof), encoding="utf-8", newline="\n")
     (SITE / "site.json").write_text(
         json.dumps({"asof": asof, "source": "macro-kr-us-dashboard"}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8", newline="\n",
