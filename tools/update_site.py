@@ -3,7 +3,7 @@
 사용:
     python tools/update_site.py --src <대시보드 output 폴더>
 
-- <src>/macro_kr_us_2000.html -> index.html (머리 메타와 꼬리말을 붙임)
+- <src>/macro_kr_us_2000.html -> index.html (머리 메타, 사이드 메뉴, 꼬리말을 붙임)
 - <src>/macro_kr_us_2000.csv  -> macro_kr_us_2000.csv (그대로)
 대시보드 자체는 macro-kr-us-dashboard 스킬(build_dashboard.py)로 만든다.
 """
@@ -15,6 +15,8 @@ import json
 import re
 import shutil
 from pathlib import Path
+
+from site_shell import CSS_LINK, MACRO_ITEMS, nav_html, write_sitemap
 
 SITE = Path(__file__).resolve().parents[1]
 URL = "https://chartbugs.com/"
@@ -38,12 +40,6 @@ HEAD = """<meta name="description" content="{desc}">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{ld}</script>
-"""
-
-SITEMAP = """<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>{url}</loc><lastmod>{asof}</lastmod><changefreq>weekly</changefreq></url>
-</urlset>
 """
 
 FOOTER = """<footer class="cb-site-footer" style="max-width:1200px;margin:32px auto 24px;padding:16px;border-top:1px solid rgba(127,127,127,.3);font-size:13px;line-height:1.6;color:#777">
@@ -107,11 +103,18 @@ def main() -> None:
     }, ensure_ascii=False).replace("</", "<\\/")
     head = HEAD.format(title=html.escape(TITLE), desc=html.escape(DESC), url=URL, ld=ld)
     s = s.replace("</title>", "</title>\n" + head, 1)
+    # 사이드 메뉴: 메뉴가 가리키는 위치가 화면에 있는지 확인한 뒤 붙인다
+    for anchor, label in MACRO_ITEMS:
+        if s.count(f'id="{anchor}"') != 1:
+            raise SystemExit(f"메뉴 '{label}' 이 가리키는 위치({anchor})가 없습니다")
+    if s.count("</head><body>") != 1:
+        raise SystemExit("메뉴를 붙일 위치를 찾지 못했습니다")
+    s = s.replace("</head><body>", CSS_LINK + "</head><body>\n" + nav_html("macro"), 1)
     s = s.replace("</body>", FOOTER.format(asof=asof) + "</body>", 1)
 
     (SITE / "index.html").write_text(s, encoding="utf-8", newline="\n")
     shutil.copyfile(src_csv, SITE / "macro_kr_us_2000.csv")
-    (SITE / "sitemap.xml").write_text(SITEMAP.format(url=URL, asof=asof), encoding="utf-8", newline="\n")
+    write_sitemap(asof)
     (SITE / "site.json").write_text(
         json.dumps({"asof": asof, "source": "macro-kr-us-dashboard"}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8", newline="\n",

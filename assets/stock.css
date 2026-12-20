@@ -1,0 +1,24 @@
+/* 종목 분석 화면 (색과 상자는 매크로 화면과 같게) */
+*{box-sizing:border-box}
+body{margin:0;color:#142839;background:#edf3f7;font:16px/1.65 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:980px;margin:auto;padding:24px clamp(10px,3vw,34px)}
+header{padding:22px 25px;border-radius:12px;background:#16354e;color:#fff}
+h1{margin:0 0 6px;font-size:clamp(24px,4vw,34px);line-height:1.25}
+header p{margin:0;color:#d5e4ee}
+section{margin:16px 0;padding:20px 24px;background:#fff;border:1px solid #d3e0e9;border-radius:10px}
+h2{margin:0 0 8px;font-size:20px}
+p{margin:.6em 0}
+.lead{font-size:19px;font-weight:600;line-height:1.5}
+.muted{color:#41596a;font-size:14px}
+.base{display:flex;flex-wrap:wrap;gap:8px 36px;margin:14px 0 4px}
+.base dt{color:#41596a;font-size:14px}
+.base dd{margin:0;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;border-bottom:1px solid #d8e4ec;text-align:left;vertical-align:top}
+th{background:#e4edf5;font-size:14px;white-space:nowrap}
+.grade{display:inline-block;padding:1px 9px;border-radius:5px;font-size:14px;font-weight:600;white-space:nowrap}
+.g-best{background:#14614a;color:#fff}.g-good{background:#d8efe6;color:#0d4a37}.g-none{background:#e6ebef;color:#33495a}.g-bad{background:#f8dfd8;color:#82260f}
+footer{max-width:980px;margin:0 auto 24px;padding:16px clamp(10px,3vw,34px);color:#4d6272;font-size:13px}
+footer p{margin:0 0 4px}
+@media(max-width:720px){section{padding:14px}}
