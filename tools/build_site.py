@@ -20,7 +20,7 @@ import hashlib
 import html
 import json
 
-from site_shell import ICON_LINKS, SITE, URL, asset, css_links, head_meta, icon, load_stocks, nav_html, write_sitemap
+from site_shell import ICON_LINKS, MACRO_ITEMS, SITE, URL, asset, css_links, head_meta, icon, load_stocks, nav_html, write_sitemap
 
 GRADES = {"best": "가장 나음", "good": "나은 편", "none": "차이 없음", "bad": "못함"}
 UP, DOWN = "var(--c-up)", "var(--c-down)"      # 색은 site.css 가 다크·라이트에 맞춰 정한다
@@ -96,14 +96,14 @@ def read_chart(code: str) -> tuple[dict, str]:
     return json.loads(raw), f"/stocks/{code}/chart.json?v={hashlib.sha256(raw).hexdigest()[:10]}"
 
 
-def document(title: str, desc: str, path: str, current: str, body: str, *, asof: str, css=(), js=(), attrs="", private=False) -> str:
+def document(title: str, desc: str, path: str, current: str, body: str, *, asof: str, css=(), js=(), attrs="", private=False, head="") -> str:
     """화면 하나의 전체 HTML. private 이면 검색에 나오지 않게 한다."""
     meta = f'<meta name="robots" content="noindex">\n{ICON_LINKS}' if private else head_meta(title, desc, URL + path)
     scripts = "".join(f'<script src="{asset(n)}" defer></script>\n' for n in js)
     return f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
-{meta}{css_links(*css)}</head><body{attrs}>
+{head}{meta}{css_links(*css)}</head><body{attrs}>
 {nav_html(current)}<main>
 {body}
 </main>
@@ -202,6 +202,10 @@ TIERS = [
 ]
 
 
+# 매크로가 첫 화면이던 때의 링크(유튜브 설명의 /#overlay-chart 등)를 매크로 화면으로 넘긴다
+OLD_LINKS = f"<script>if({json.dumps(['#' + a for a, _ in MACRO_ITEMS])}.includes(location.hash))location.replace('/macro/'+location.hash)</script>\n"
+
+
 def landing(data: dict) -> str:
     first = data["stocks"][0]
     d, _ = read_chart(first["code"])
@@ -235,7 +239,7 @@ def landing(data: dict) -> str:
 <section><h2>매크로</h2><a class="card wide" href="/macro/"><span><b>한·미 금리와 주가지수</b>1980년부터의 금리와 지수를 겹쳐 보고 상관계수를 확인합니다.</span><span class="go" aria-hidden="true">→</span></a></section>
 <section class="note"><h2>꼭 읽어 주세요</h2><p>과거 자료에서 고른 결과이므로 앞으로도 같다는 보장이 없습니다. 2025~2026년 급등의 영향이 크고, 비용과 배당은 넣지 않았습니다. 투자 권유나 종목 추천이 아닙니다.</p></section>"""
     return document("차트벅스 | 종목마다 맞는 기법이 다릅니다", "한 종목의 10년 자료를 따로 분석해 가장 잘 맞았던 기법을 찾고, 성과와 손실을 함께 공개합니다",
-                    "", "home", body, asof=data["asof"], attrs=' class="landing"')
+                    "", "home", body, asof=data["asof"], attrs=' class="landing"', head=OLD_LINKS)
 
 
 # ---------------------------------------------------------------- 유료 전용 (틀만)
