@@ -23,6 +23,7 @@ MACRO_ITEMS = [
 # 종목 화면 안의 이동 위치 (build_stocks.py 가 만드는 id)
 STOCK_ITEMS = [
     ("summary", "결론"),
+    ("chart", "캔들 차트"),
     ("volume", "거래량"),
     ("breakout", "매석봉"),
     ("ranking", "기법별 평가"),

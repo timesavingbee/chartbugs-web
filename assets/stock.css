@@ -7,6 +7,7 @@ h1{margin:0 0 6px;font-size:clamp(24px,4vw,34px);line-height:1.25}
 header p{margin:0;color:#d5e4ee}
 section{margin:16px 0;padding:20px 24px;background:#fff;border:1px solid #d3e0e9;border-radius:10px}
 h2{margin:0 0 8px;font-size:20px}
+h3{margin:22px 0 8px;font-size:16px}
 p{margin:.6em 0}
 .lead{font-size:19px;font-weight:600;line-height:1.5}
 .muted{color:#41596a;font-size:14px}
@@ -22,3 +23,20 @@ th{background:#e4edf5;font-size:14px;white-space:nowrap}
 footer{max-width:980px;margin:0 auto 24px;padding:16px clamp(10px,3vw,34px);color:#4d6272;font-size:13px}
 footer p{margin:0 0 4px}
 @media(max-width:720px){section{padding:14px}}
+/* 캔들 차트 */
+.c-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 8px}
+.c-bar label{display:inline-flex;gap:6px;align-items:center}
+.c-bar :is(button,select,input),.case button{font:inherit;font-size:15px;color:inherit;padding:6px 10px;border:1px solid #aebfcb;border-radius:6px;background:#f6fafc}
+.c-bar button,.case button{cursor:pointer}.c-bar button:disabled{opacity:.45;cursor:default}
+.c-scroll{overflow-x:auto;border:1px solid #d3e0e9;border-radius:8px}
+.c-stage{position:relative;min-width:720px;cursor:crosshair}
+.c-stage img{display:block;width:100%;height:auto}
+.c-line{position:absolute;top:3.7%;bottom:5.2%;width:1px;background:#142839;pointer-events:none}
+.c-info{display:flex;flex-wrap:wrap;gap:8px 28px;min-height:62px;margin:10px 0;padding:10px 14px;border-radius:8px;background:#eaf2f8}
+.c-info dt{color:#41596a;font-size:13px}.c-info dd{margin:0;font-weight:600}
+.c-up{color:#b52620}.c-dn{color:#1b55ab}
+.case{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid #d8e4ec}
+.case button{flex:none;font-variant-numeric:tabular-nums}
+.case p{margin:0}
+:focus-visible{outline:2px solid #28779e;outline-offset:2px}
+@media(max-width:720px){.case{flex-direction:column;gap:6px}}
