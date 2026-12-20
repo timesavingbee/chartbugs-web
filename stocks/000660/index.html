@@ -3,46 +3,78 @@
 <title>SK하이닉스 기법 분석 | 차트벅스</title>
 <meta name="description" content="SK하이닉스 10년 자료로 거래량, 수급, 캔들, 보조지표를 같은 종목 아무 날 매수와 비교한 결과">
 <link rel="canonical" href="https://chartbugs.com/stocks/000660/">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="차트벅스">
 <meta property="og:title" content="SK하이닉스 기법 분석 | 차트벅스">
 <meta property="og:description" content="SK하이닉스 10년 자료로 거래량, 수급, 캔들, 보조지표를 같은 종목 아무 날 매수와 비교한 결과">
 <meta property="og:url" content="https://chartbugs.com/stocks/000660/">
 <meta property="og:image" content="https://chartbugs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/stock.css">
-<link rel="stylesheet" href="/assets/site.css">
-</head><body>
-<nav class="cb-nav" aria-label="사이트 메뉴"><a class="cb-brand" href="/"><img src="/favicon-192.png" alt="" width="30" height="30">차트벅스</a><details class="cb-menu" open><summary>메뉴</summary><div class="cb-groups"><div class="cb-group"><a class="cb-page" href="/">매크로</a></div><p class="cb-head">종목 분석</p><div class="cb-group"><a class="cb-page" href="/stocks/005930/">삼성전자</a></div><div class="cb-group"><a class="cb-page" href="/stocks/000660/" aria-current="page">SK하이닉스</a><ul><li><a href="#summary">결론</a></li><li><a href="#chart">캔들 차트</a></li><li><a href="#volume">거래량</a></li><li><a href="#breakout">매석봉</a></li><li><a href="#ranking">기법별 평가</a></li><li><a href="#method">검토 방법</a></li></ul></div></div></details></nav><script src="/assets/site.js" defer></script>
+<script>try{if(localStorage.getItem('cb-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="stylesheet" href="/assets/site.css?v=eb032ff51a">
+<link rel="stylesheet" href="/assets/stock.css?v=64c1b42c72">
+</head><body data-page="stock" data-code="000660">
+<nav class="cb-nav" aria-label="사이트 메뉴"><a class="cb-brand" href="/"><img src="/favicon-192.png" alt="" width="30" height="30">차트벅스</a>
+<button type="button" class="cb-theme" aria-label="라이트 모드로 바꾸기"><svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
+<details class="cb-menu" open><summary>메뉴</summary><div class="cb-groups">
+<a class="n-link " href="/"><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>홈</span></a>
+<a class="n-link " href="/macro/"><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 8-9M15 5h5v5"/></svg><span>매크로</span></a>
+<a class="n-link " href="/stocks/"><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v3m0 8v5M5 7h4v8H5zM17 3v4m0 6v6M15 7h4v6h-4z"/></svg><span>종목 분석</span></a><a class="n-link n-sub" href="/stocks/005930/"><span>삼성전자</span></a><a class="n-link n-sub" href="/stocks/000660/" aria-current="page"><span>SK하이닉스</span></a>
+<div id="cb-guide"><a class="n-link " href="/#membership"><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.4 4.2 1.1 6L12 16.600l-5.300 2.900 1.100-6L3.400 9.300l6-.7z"/></svg><span>유료 회원 안내</span></a></div>
+<div id="cb-paid" hidden><p class="n-head">유료 전용</p>
+<a class="n-link " href="/members/"><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h3l3-7 4 14 3-7h3"/></svg><span>오늘의 상태</span></a><a class="n-link n-sub" href="/members/stocks/005930/"><span>삼성전자</span></a><a class="n-link n-sub" href="/members/stocks/000660/"><span>SK하이닉스</span></a>
+<a class="n-link " href="/members/alerts/"><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20.500h4"/></svg><span>알림 기록</span></a></div>
+<div id="cb-me" hidden></div>
+</div></details></nav>
+<script src="/assets/site.js?v=d3d1f9b636" defer></script>
+<script src="/assets/member.js?v=ea102f7b1c" defer></script>
 <main>
-<header><h1>SK하이닉스</h1><p>2016년 12월 ~ 2026년 12월 4일 자료로 검토한 결과</p></header>
-<section id="summary"><h2>결론</h2><p class="lead">거래량보다 기관 수급이 중요했습니다. 기관이 꾸준히 사는 동안 보유하고, 파는 쪽으로 바뀌면 나오는 방법이 가장 나았습니다.</p><p>이 방법의 강점은 하락을 피하는 데 있었습니다. 주가가 크게 내린 2018년과 2022년에 계속 보유보다 손실이 훨씬 작거나 오히려 수익이 났습니다.</p><p>주가가 크게 오른 해에는 계속 보유보다 조금 뒤지는 때가 많았습니다. 작은 손실을 여러 번 내고 큰 수익 몇 번으로 만회하는 방식입니다.</p></section>
-<section id="chart"><h2>캔들 차트</h2>
-<p>날짜를 고르거나 캔들을 누르면 그날의 내용이 나옵니다. 노란 배경은 기관이 꾸준히 사는 구간입니다. 시작과 끝을 함께 표시했으며, 아래 사례에만 표시했습니다.</p>
-<div id="cb-chart" data-base="/stocks/000660/charts/" data-name="SK하이닉스" data-v="20261218">
-<div class="c-bar"><label>날짜 <input type="date"></label><label>기간 <select></select></label>
-<button type="button" class="c-prev">이전 반기</button><button type="button" class="c-next">다음 반기</button></div>
-<div class="c-scroll"><div class="c-stage" tabindex="0" role="group" aria-label="캔들 차트. 좌우 방향키로 날짜 이동"><img src="/stocks/000660/charts/2026h2.webp?v=20261218" width="960" height="540" alt="SK하이닉스 캔들 차트"><div class="c-line" hidden></div></div></div>
-<dl class="c-info" aria-live="polite"></dl>
-<p class="muted">빨강은 시가보다 오르며 끝난 날, 파랑은 내리며 끝난 날입니다. 주황 선은 20일, 초록 선은 60일 이동평균입니다. 액면분할 등을 반영한 가격이며 2026.12.18까지의 자료입니다. 개인·외국인·기관 수급은 2026.12.4까지 있습니다.</p></div>
-<h3>사례</h3><div class="case"><button type="button" data-day="2019-09-11">2019.9.11</button><p>기관이 넉 달 가까이 꾸준히 사는 동안 주가도 함께 올랐습니다.<br><strong>구간 동안 보유한 결과 약 +23%</strong></p></div><div class="case"><button type="button" data-day="2020-02-27">2020.2.27</button><p>실패한 사례입니다. 코로나19 급락이 기관 매수 구간에 겹쳐 손실로 끝났습니다.<br><strong>구간 동안 보유한 결과 약 −9%</strong></p></div><div class="case"><button type="button" data-day="2022-11-24">2022.11.24</button><p>실패한 사례입니다. 기관 매수가 곧 끝나 짧은 기간에 손실을 보고 나왔습니다.<br><strong>구간 동안 보유한 결과 약 −8%</strong></p></div><div class="case"><button type="button" data-day="2023-03-16">2023.3.16</button><p>기관 매수가 두 달 넘게 이어지며 큰 상승을 함께했습니다.<br><strong>구간 동안 보유한 결과 약 +32%</strong></p></div>
-<p class="muted">잘된 경우와 실패한 경우를 함께 골랐습니다. 신호 다음 거래일 시가에 사고팔았고, 석 달 보유는 60거래일째 종가로 계산했습니다. 비용은 빼지 않았습니다.</p></section>
-<section id="volume"><h2>거래량</h2><p>거래량이 크게 늘어난 날에 사도 석 달 뒤 수익률은 아무 날과 차이가 없었습니다.</p><p>대량 거래와 함께 주가가 내린 날은 며칠 동안 반등하는 경향이 있었지만, 한 달 안에 사라졌습니다. 거래량 기준을 바꿔도 같았습니다.</p></section>
-<section id="breakout"><h2>매석봉</h2><p>매석봉은 대량 거래가 나온 뒤의 주가 움직임에서 차트벅스가 찾는 신호입니다.</p><p>매석봉 다음 날 산 경우의 수익률은 아무 날에 산 것보다 나을 것이 없었습니다.</p><p>매석봉에서 파는 것도 도움이 되지 않았습니다. 큰 상승의 앞부분에서 일찍 팔게 되어 수익이 줄었습니다.</p></section>
-<section id="ranking"><h2>기법별 평가</h2>
-<p class="muted">같은 종목을 아무 날에 샀을 때와 비교한 등급입니다.</p>
+<header class="top"><div><p class="crumb"><a href="/stocks/">종목 분석</a> · 000660</p><h1>SK하이닉스</h1><p class="price"><strong>1,225,000<small>원</small></strong> <span class="k-up">▲ 1,000 (+0.08%)</span> <span class="muted">12월 18일 종가</span></p></div></header>
+<div class="split">
+<aside class="card side"><p class="chip">기법</p><h2>기관이 꾸준히 사는 구간</h2><p>거래량보다 기관 수급이 중요했습니다. 기관이 꾸준히 사는 동안 보유하고, 파는 쪽으로 바뀌면 나오는 방법이 가장 나았습니다.</p>
+<dl class="stats"><div><dt>포착</dt><dd>78번</dd></div><div><dt>수익이 난 비율</dt><dd>59%</dd></div><div><dt>평균 결과</dt><dd>+9.0%</dd></div><div><dt>손실</dt><dd>32번</dd></div><div><dt>가장 큰 손실</dt><dd>-15.6%</dd></div></dl>
+<p class="muted">2017년부터 끝난 포착을 모두 센 성과입니다.</p></aside>
+<section class="card" id="chart"><h2 class="sr">캔들 차트</h2>
+<div id="cb-chart" data-src="/stocks/000660/chart.json?v=92c528a11d" data-code="000660">
+<div class="k-bar"><span class="k-set"><button type="button" data-tf="D">일</button><button type="button" data-tf="W">주</button><button type="button" data-tf="M">월</button></span><span class="k-set"><button type="button" data-m="3">3개월</button><button type="button" data-m="6">6개월</button><button type="button" data-m="12">1년</button><button type="button" data-m="36">3년</button><button type="button" data-m="0">전체</button></span>
+<span class="k-set"><button type="button" class="k-out" aria-label="축소">−</button><button type="button" class="k-in" aria-label="확대">+</button></span>
+<span class="k-set"><button type="button" class="k-prev">◀ 이전 사례</button><button type="button" class="k-next">다음 사례 ▶</button></span>
+<input type="date" class="k-day" aria-label="날짜로 이동">
+<button type="button" class="k-mark" aria-pressed="true">포착 표시</button><button type="button" class="k-log" aria-pressed="false">로그</button><button type="button" class="k-full">크게 보기</button></div>
+<div class="k-read" aria-hidden="true"></div>
+<canvas class="k-main" tabindex="0" role="img" aria-label="SK하이닉스 캔들 차트. 좌우 방향키로 날짜를 옮기면 아래에 그날 내용이 나옵니다"></canvas>
+<canvas class="k-nav" aria-hidden="true"></canvas>
+<div class="k-info" aria-live="polite"></div></div>
+<p class="muted">노란 구간은 기관이 꾸준히 사는 동안입니다. 보라색은 포착일, 초록색은 종료일이고 공개 사례만 표시합니다. 끌면 좌우로 움직이고, 휠이나 두 손가락으로 확대합니다. 캔들을 누르면 그날 내용이 나옵니다.</p></section>
+</div>
+<div class="card tabbed" data-tabs>
+<section id="signals"><h2>포착 사례</h2>
+<p>가장 좋은 사례가 아니라 중간 정도의 수익과 손실에 가까운 것을 골랐습니다. 날짜를 누르면 차트가 그 자리로 이동합니다.</p>
+<div class="scroll k-list" tabindex="0" role="region" aria-label="포착 사례"><table><thead><tr><th>포착일</th><th id="cb-end-head">종료일</th><th>보유 기간</th><th>결과</th><th>구분</th></tr></thead><tbody id="cb-cases"></tbody></table></div>
+<p id="cb-more">나머지 사례는 회원에게 공개할 예정입니다. 회원 기능은 준비 중입니다.</p>
+<p class="muted">포착과 종료 다음 거래일 시가에 사고판 결과입니다. 며칠 사이에 이어진 포착도 각각 셌습니다. 비용과 배당은 넣지 않았습니다.</p></section>
+<section id="summary"><h2>분석</h2><p>이 방법의 강점은 하락을 피하는 데 있었습니다. 주가가 크게 내린 2018년과 2022년에 계속 보유보다 손실이 훨씬 작거나 오히려 수익이 났습니다.</p><p>주가가 크게 오른 해에는 계속 보유보다 조금 뒤지는 때가 많았습니다. 작은 손실을 여러 번 내고 큰 수익 몇 번으로 만회하는 방식입니다.</p>
+<h3>거래량</h3><p>거래량이 크게 늘어난 날에 사도 석 달 뒤 수익률은 아무 날과 차이가 없었습니다.</p><p>대량 거래와 함께 주가가 내린 날은 며칠 동안 반등하는 경향이 있었지만, 한 달 안에 사라졌습니다. 거래량 기준을 바꿔도 같았습니다.</p><h3>매석봉</h3><p>매석봉은 대량 거래가 나온 뒤의 주가 움직임에서 차트벅스가 찾는 신호입니다.</p><p>매석봉 다음 날 산 경우의 수익률은 아무 날에 산 것보다 나을 것이 없었습니다.</p><p>매석봉에서 파는 것도 도움이 되지 않았습니다. 큰 상승의 앞부분에서 일찍 팔게 되어 수익이 줄었습니다.</p></section>
+<section id="ranking"><h2>기법 평가</h2>
+<p>같은 종목을 아무 날에 샀을 때와 비교한 등급입니다.</p>
 <div class="scroll"><table><thead><tr><th>기법</th><th>평가</th><th>설명</th></tr></thead><tbody><tr><td>기관이 꾸준히 사는 구간</td><td><span class="grade g-best">가장 나음</span></td><td>보유 방법 중 가장 나음</td></tr><tr><td>단기 저점을 깬 날</td><td><span class="grade g-good">나은 편</span></td><td>이후 석 달이 나은 편</td></tr><tr><td>며칠 연속 하락</td><td><span class="grade g-good">나은 편</span></td><td>차이는 작은 편</td></tr><tr><td>볼린저 밴드 하단 이탈</td><td><span class="grade g-good">나은 편</span></td><td>짧은 급락 뒤 반등</td></tr><tr><td>상승장악형 캔들</td><td><span class="grade g-good">나은 편</span></td><td>사례가 많지 않음</td></tr><tr><td>대량 거래</td><td><span class="grade g-none">차이 없음</span></td><td>하락일에 며칠 반등만 확인</td></tr><tr><td>매석봉</td><td><span class="grade g-none">차이 없음</span></td><td>사는 시점, 파는 시점 모두 효과 없음</td></tr><tr><td>공매도·대차</td><td><span class="grade g-none">차이 없음</span></td><td>일관된 차이 없음</td></tr><tr><td>외국인 순매수 따라가기</td><td><span class="grade g-bad">못함</span></td><td>계속 보유보다 크게 못함</td></tr><tr><td>기관이 꾸준히 파는 구간에 매수</td><td><span class="grade g-bad">못함</span></td><td>아무 날보다 크게 못함</td></tr></tbody></table></div></section>
 <section id="method"><h2>검토 방법</h2>
 <p>신호가 나온 다음 날 사서 약 석 달 보유한 결과를, 같은 종목을 아무 날에 사서 석 달 보유한 결과와 비교했습니다. 시장 지수와는 비교하지 않았습니다.</p>
-<dl class="base"><div><dt>아무 날에 샀을 때 석 달 평균</dt><dd>+12.0%</dd></div><div><dt>그중 수익이 난 비율</dt><dd>60.5%</dd></div></dl>
-<p>종목마다 잘 맞는 방법이 달라서 이 결과는 SK하이닉스에만 해당합니다. 신호의 구체적인 기준과 조합, 전체 신호 날짜는 공개하지 않습니다.</p>
-<p>과거 자료에서 고른 결과이므로 앞으로도 같다는 보장이 없습니다. 2025~2026년 급등의 영향이 크고, 사례가 적은 기법도 있으며, 배당은 넣지 않았습니다.</p></section>
+<dl class="stats"><div><dt>아무 날에 샀을 때 석 달 평균</dt><dd>+12.0%</dd></div><div><dt>그중 수익이 난 비율</dt><dd>60.5%</dd></div></dl>
+<p>2016년 12월 ~ 2026년 12월 4일 자료로 검토했습니다. 종목마다 잘 맞는 방법이 달라서 이 결과는 SK하이닉스에만 해당합니다. 포착의 구체적인 기준과 조합은 공개하지 않습니다.</p>
+<p>과거 자료에서 고른 결과이므로 앞으로도 같다는 보장이 없습니다. 2025~2026년 급등의 영향이 크고, 사례가 적은 기법도 있으며, 배당은 넣지 않았습니다.</p>
+<p class="muted">가격은 KRX 정규장(액면분할 등 반영), 거래량은 KRX와 NXT를 합친 값입니다. 가격은 2026-12-18, 수급은 2026-12-04까지의 자료입니다.</p></section>
+<section id="talk" hidden><h2>댓글</h2><ul id="cb-talk"></ul><div id="cb-write"></div></section>
+</div>
 </main>
-<footer class="cb-site-footer"><p><strong>차트벅스</strong> · 무료 공개 자료 · 데이터 기준일 2026-12-04</p>
-<p>이 페이지는 과거 자료를 분석한 일반적인 정보이며 투자 권유나 종목 추천이 아닙니다. 투자 판단과 책임은 이용자에게 있습니다.</p></footer>
-<script src="/assets/chart.js" defer></script>
+<footer class="cb-site-footer"><p><strong>차트벅스</strong> · 데이터 기준일 2026-12-18</p>
+<p>과거 자료를 분석한 일반적인 정보이며 투자 권유나 종목 추천이 아닙니다. 투자 판단과 책임은 이용자에게 있습니다.</p></footer>
+<script src="/assets/chart.js?v=d7413f508a" defer></script>
 </body></html>

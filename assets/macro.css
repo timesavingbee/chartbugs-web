@@ -1,0 +1,25 @@
+/* 매크로 화면: 대시보드 원본의 색을 사이트 모양에 맞춘다 (대시보드 파일 자체는 고치지 않는다) */
+/* 지표별 선 색 (--m-지표이름). 지표를 늘리면 두 줄에 모두 넣는다 */
+:root{--m-KR_POLICY:#ff6b66;--m-KR_10Y:#ff9a5c;--m-KR_3M:#d9a03f;--m-KOSPI:#ffc04a;--m-KOSDAQ:#d9826a;--m-US_POLICY:#5b8def;--m-US_SOFR:#45d0b0;--m-US_2Y:#a3c4ee;--m-US_10Y:#2fa7a0;--m-NASDAQ:#62d0ff;--m-SP500:#5cc98a;--m-DOW:#6fb0bb;--m-VIX:#a3a6f7;--m-SP500_MONTHLY:#a5d277;--m-KR_US_POLICY_SUM:#c29bf5;--m-drag:#74a7ff33}
+:root[data-theme=light]{--m-KR_POLICY:#ba302d;--m-KR_10Y:#d16222;--m-KR_3M:#ad6400;--m-KOSPI:#e38406;--m-KOSDAQ:#9f3f26;--m-US_POLICY:#174f9d;--m-US_SOFR:#168c76;--m-US_2Y:#3978bc;--m-US_10Y:#075d6c;--m-NASDAQ:#237abf;--m-SP500:#247548;--m-DOW:#1a6470;--m-VIX:#495cab;--m-SP500_MONTHLY:#579234;--m-KR_US_POLICY_SUM:#774cac;--m-drag:#18599529}
+main>header{padding:4px 2px;border-radius:0;background:none;color:var(--ink)}
+header p{color:var(--sub)}
+article,section{margin:16px 0;padding:24px;border:0;border-radius:18px;background:var(--card)}
+button,select,input[type=date]{border:0;border-radius:9px;background:var(--soft);padding:7px 12px}
+button:hover{background:var(--hover)}
+button[aria-pressed=true]{background:var(--fill);color:#fff}
+a,.jump-link,.recession-key a{color:var(--brand)}
+.country-key{color:var(--ink)}
+.kr-key{--key:linear-gradient(90deg,#e8503d,#e89a1c)}
+.us-key{--key:linear-gradient(90deg,#2d8fd6,#1fa877)}
+.tip{background:var(--soft);border-radius:10px;padding:10px 14px}
+.overlay-picker>div{background:var(--soft);border-radius:12px;padding:14px}
+.overlay-picker button{background:var(--card)}
+.overlay-picker button[aria-pressed=true]{background:var(--fill)}
+th{background:var(--soft)}
+#combined-table :is(th,td):first-child,#corr-table tr>th:first-child{background:var(--soft);border-right-color:var(--line)}
+#combined-table thead th:first-child{background:var(--hover)}
+.combined-scroll{border-color:var(--line);border-radius:12px}
+.chart-popup{border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 8px 30px var(--shadow)}
+#corr-table td:focus-visible{outline-color:var(--brand)}
+@media(max-width:720px){article,section{padding:16px}}
